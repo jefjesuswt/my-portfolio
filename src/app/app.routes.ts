@@ -13,8 +13,4 @@ export const routes: Routes = [
     path: 'projects',
     loadComponent: () => import('./pages/projects-page/projects-page').then((m) => m.ProjectsPage),
   },
-  {
-    path: 'blog',
-    loadComponent: () => import('./pages/blog-page/blog-page').then((m) => m.BlogPage),
-  },
 ];

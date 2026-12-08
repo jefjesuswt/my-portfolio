@@ -2,7 +2,7 @@ export interface Experience {
   role: string;
   company: string;
   location: string;
-  date?: string;
+  date: string;
   achievements: string[];
 }
 
@@ -10,6 +10,7 @@ export interface Education {
   institution: string;
   degree: string;
   location: string;
+  date: string;
   details: string;
 }
 
@@ -19,16 +20,12 @@ export interface SkillCategory {
 }
 
 export interface CvContent {
-  title: string;
-
-  // Sections Headers
   heading_summary: string;
   heading_experience: string;
   heading_education: string;
   heading_skills: string;
   heading_certifications: string;
 
-  // Data
   summary: string;
   experience: Experience[];
   education: Education[];
@@ -36,114 +33,136 @@ export interface CvContent {
   certifications: string[];
 }
 
-// --- DATOS EN ESPAÑOL ---
 const esData: CvContent = {
-  title: '&gt; cat ./curriculum.md',
+  heading_summary: 'perfil',
+  heading_experience: 'experiencia',
+  heading_education: 'educación',
+  heading_skills: 'habilidades',
+  heading_certifications: 'certificaciones',
 
-  heading_summary: '[ SUMMARY ]',
-  summary: 'Ingeniero de Sistemas con una base sólida en el ciclo de vida del desarrollo de software y gestión de bases de datos.',
+  summary:
+    'Ingeniero de Sistemas (graduado en 2026) con más de un año de experiencia profesional en iGemas, C.A., desarrollando, refactorizando y manteniendo productos web empresariales. Base sólida en el ciclo de vida del desarrollo de software y gestión de bases de datos.',
 
-  heading_experience: '[ EXPERIENCE ]',
   experience: [
     {
-      role: 'Desarrollador Full Stack',
+      role: 'Desarrollador de Software',
       company: 'iGemas, C.A.',
       location: 'Barcelona, Anzoátegui',
+      date: 'Feb 2026 - Actualidad',
       achievements: [
-        'Desarrollé un frontend de alto rendimiento para 5 sistemas web empresariales (gCon, gAdm, gHub, gBox, gInm) utilizando Angular 19+ y Tailwind CSS, implementando SSR (Server-Side Rendering) y Lazy Loading para optimizar la velocidad de la plataforma y el SEO.',
-        'Automaticé los flujos de trabajo de despliegue y configuración arquitectando pipelines de CI/CD con Netlify y Bun, reemplazando procesos manuales con ciclos de lanzamiento optimizados y scripts de entorno Node.js personalizados.',
-        'Gestioné entornos de desarrollo y producción en sistemas basados en Linux, utilizando herramientas CLI y una arquitectura basada en componentes para asegurar una alta reutilización de código y escalabilidad de la infraestructura.'
-      ]
-    }
+        'Desarrollé de principio a fin el producto gPay con C#, ASP.NET Core y Entity Framework Core, y soy responsable de su mantenimiento, incorporando nuevas funcionalidades, corrigiendo errores y dando soporte en producción.',
+        'Lideré la refactorización del producto gInm (.NET) para mejorar la calidad del código, su mantenibilidad y escalabilidad, y me encargo de su mantenimiento y evolución continua.',
+      ],
+    },
+    {
+      role: 'Pasante',
+      company: 'iGemas, C.A.',
+      location: 'Barcelona, Anzoátegui',
+      date: 'Nov 2025 - Ene 2026',
+      achievements: [
+        'Desarrollé el portal web corporativo de iGemas (igemas.com), un frontend de alto rendimiento para 5 sistemas web empresariales (gCon, gAdm, gHub, gBox, gInm) con Angular 20 y Tailwind CSS, implementando SSR y Lazy Loading para optimizar la velocidad y el SEO.',
+        'Automaticé los flujos de despliegue y configuración con pipelines de CI/CD en Netlify y Bun, reemplazando procesos manuales con ciclos de lanzamiento optimizados y scripts de entorno Node.js.',
+        'Gestioné entornos de desarrollo y producción en Linux, con herramientas CLI y una arquitectura basada en componentes para asegurar reutilización de código y escalabilidad.',
+      ],
+    },
   ],
 
-  heading_education: '[ EDUCATION ]',
   education: [
     {
       institution: 'Instituto Universitario Politécnico "Santiago Mariño"',
       degree: 'Ingeniería de Sistemas',
       location: 'Barcelona, Anzoátegui',
-      details: 'Materias relevantes: Economía, Programación, Estructuras de Datos, Optimización de Sistemas, etc.'
-    }
+      date: 'Graduado en 2026',
+      details: 'Materias relevantes: Economía, Programación, Estructuras de Datos, Optimización de Sistemas.',
+    },
   ],
 
-  heading_skills: '[ SKILLS ]',
   skills: [
+    { title: 'Lenguajes', items: ['C#', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Go', 'Kotlin'] },
     {
-      title: 'Technological Stack',
-      items: ['TypeScript/JavaScript (ES6+)', 'Java', 'SQL', 'HTML5/CSS3', 'Angular 20+', 'NestJS', 'Vue/Nuxt', 'Hono/H3', 'RxJS', 'Tailwind CSS']
+      title: 'Backend (.NET)',
+      items: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'LINQ', 'Inyección de Dependencias', 'SQL Server'],
     },
+    { title: 'Backend (Node.js)', items: ['NestJS', 'Node.js'] },
     {
-      title: 'Tools & DevOps',
-      items: ['Bun', 'Node.js', 'Netlify', 'Linux CLI', 'CI/CD Pipelines', 'Git/GitHub', 'Jasmine/Karma']
+      title: 'Frontend',
+      items: ['Angular 20+', 'Angular SSR', 'RxJS', 'Tailwind CSS', 'PostCSS', 'HTML5', 'CSS3'],
     },
-    {
-      title: 'Soft Skills & Interests',
-      items: ['Metodologías Ágiles (Scrum)', 'Resolución de Problemas', 'IoT (gHub)', 'Open Source', 'Arquitectura Backend']
-    }
+    { title: 'Herramientas', items: ['Visual Studio', 'NuGet', 'Bun', 'Git', 'GitHub', 'Netlify'] },
+    { title: 'DevOps', items: ['Linux CLI', 'CI/CD', 'Podman', 'Configuración de entornos'] },
   ],
 
-  heading_certifications: '[ CERTIFICATIONS ]',
   certifications: [
-    'EF SET English Certificate (B2 Upper Intermediate). 2025',
-    'Angular: De Cero a Experto: DevTalles. 2025',
-    'Node.js: De Cero a Experto: DevTalles. 2025'
-  ]
+    'EF SET English Certificate (B2 Upper Intermediate) · 2025',
+    'Angular: De Cero a Experto · DevTalles · 2025',
+    'Node.js: De Cero a Experto · DevTalles · 2025',
+  ],
 };
 
-// --- DATOS EN INGLÉS ---
 const enData: CvContent = {
-  title: '&gt; cat ./resume.md',
+  heading_summary: 'summary',
+  heading_experience: 'experience',
+  heading_education: 'education',
+  heading_skills: 'skills',
+  heading_certifications: 'certifications',
 
-  heading_summary: '[ SUMMARY ]',
-  summary: 'Systems Engineer with a solid foundation in the software development lifecycle and database management.',
+  summary:
+    'Systems Engineer (graduated 2026) with over one year of professional experience at iGemas, C.A., developing, refactoring and maintaining enterprise web products. Strong foundation in the software development lifecycle and database management.',
 
-  heading_experience: '[ EXPERIENCE ]',
   experience: [
     {
-      role: 'Full Stack Developer',
+      role: 'Software Developer',
       company: 'iGemas, C.A.',
       location: 'Barcelona, Anzoátegui',
+      date: 'Feb 2026 - Present',
       achievements: [
-        'Developed a high-performance frontend for 5 enterprise web systems (gCon, gAdm, gHub, gBox, gInm) using Angular 19+ and Tailwind CSS, implementing SSR (Server-Side Rendering) and Lazy Loading to optimize platform speed and SEO.',
-        'Automated deployment and configuration workflows by architecting CI/CD pipelines with Netlify and Bun, replacing manual processes with optimized release cycles and custom Node.js environment scripts.',
-        'Managed development and production environments on Linux-based systems using CLI tools and a component-based architecture to ensure high code reusability and infrastructure scalability.'
-      ]
-    }
+        'Developed the gPay product end to end with C#, ASP.NET Core and Entity Framework Core, and remain responsible for its maintenance, delivering new features, bug fixes and production support.',
+        'Led the refactoring of the gInm product (.NET) to improve code quality, maintainability and scalability, and handle its ongoing maintenance and evolution.',
+      ],
+    },
+    {
+      role: 'Intern',
+      company: 'iGemas, C.A.',
+      location: 'Barcelona, Anzoátegui',
+      date: 'Nov 2025 - Jan 2026',
+      achievements: [
+        'Developed the iGemas corporate web portal (igemas.com), a high-performance frontend for 5 enterprise web systems (gCon, gAdm, gHub, gBox, gInm) using Angular 20 and Tailwind CSS, with SSR and Lazy Loading to optimize speed and SEO.',
+        'Automated deployment and configuration workflows with CI/CD pipelines on Netlify and Bun, replacing manual processes with streamlined release cycles and Node.js environment scripts.',
+        'Managed development and production environments on Linux, using CLI tools and a component-based architecture to ensure code reusability and scalability.',
+      ],
+    },
   ],
 
-  heading_education: '[ EDUCATION ]',
   education: [
     {
       institution: 'Instituto Universitario Politécnico "Santiago Mariño"',
       degree: 'Systems Engineering',
       location: 'Barcelona, Anzoátegui',
-      details: 'Relevant coursework: Economics, Programming, Data Structures, System Optimization, etc.'
-    }
+      date: 'Graduated 2026',
+      details: 'Relevant coursework: Economics, Programming, Data Structures, System Optimization.',
+    },
   ],
 
-  heading_skills: '[ SKILLS ]',
   skills: [
+    { title: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Go', 'Kotlin'] },
     {
-      title: 'Technological Stack',
-      items: ['TypeScript/JavaScript (ES6+)', 'Java', 'SQL', 'HTML5/CSS3', 'Angular 20+', 'NestJS', 'Vue/Nuxt', 'Hono/H3', 'RxJS', 'Tailwind CSS']
+      title: 'Backend (.NET)',
+      items: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'LINQ', 'Dependency Injection', 'SQL Server'],
     },
+    { title: 'Backend (Node.js)', items: ['NestJS', 'Node.js'] },
     {
-      title: 'Tools & DevOps',
-      items: ['Bun', 'Node.js', 'Netlify', 'Linux CLI', 'CI/CD Pipelines', 'Git/GitHub', 'Jasmine/Karma']
+      title: 'Frontend',
+      items: ['Angular 20+', 'Angular SSR', 'RxJS', 'Tailwind CSS', 'PostCSS', 'HTML5', 'CSS3'],
     },
-    {
-      title: 'Soft Skills & Interests',
-      items: ['Agile Methodologies (Scrum)', 'Problem Solving', 'IoT (gHub)', 'Open Source', 'Backend Architecture']
-    }
+    { title: 'Tools', items: ['Visual Studio', 'NuGet', 'Bun', 'Git', 'GitHub', 'Netlify'] },
+    { title: 'DevOps', items: ['Linux CLI', 'CI/CD', 'Podman', 'Environment configuration'] },
   ],
 
-  heading_certifications: '[ CERTIFICATIONS ]',
   certifications: [
-    'EF SET English Certificate (B2 Upper Intermediate). 2025',
-    'Angular: Zero to Expert: DevTalles. 2025',
-    'Node.js: Zero to Expert: DevTalles. 2025'
-  ]
+    'EF SET English Certificate (B2 Upper Intermediate) · 2025',
+    'Angular: De Cero a Experto · DevTalles · 2025',
+    'Node.js: De Cero a Experto · DevTalles · 2025',
+  ],
 };
 
 export const aboutMeData = {

@@ -1,13 +1,9 @@
-<div class="star-field" aria-hidden="true">
-  <div class="stars-sm"></div>
-  <div class="stars-md"></div>
-  <div class="stars-lg"></div>
-</div>
+<app-navbar />
 
-<div class="min-h-screen font-mono">
-  <app-navbar />
+<main class="mx-auto max-w-4xl px-5 md:px-8">
+  <router-outlet />
+</main>
 
-  <main class="p-4 md:p-8 overflow-x-hidden">
-    <router-outlet />
-  </main>
-</div>
+<footer class="mx-auto max-w-4xl px-5 py-10 font-mono text-xs text-zinc-600 md:px-8">
+  <span class="text-emerald-400/70">$</span> echo "© 2026 Jeffrey Jimenez"
+</footer>
